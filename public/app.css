@@ -1,4 +1,4 @@
-/*! tailwindcss v4.3.4 | MIT License | https://tailwindcss.com */
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
@@ -183,6 +183,9 @@
   .mr-3 {
     margin-right: calc(var(--spacing) * 3);
   }
+  .block {
+    display: block;
+  }
   .flex {
     display: flex;
   }
@@ -281,6 +284,9 @@
   .bg-white {
     background-color: var(--color-white);
   }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
   .py-4 {
     padding-block: calc(var(--spacing) * 4);
   }
@@ -326,6 +332,9 @@
   .break-words {
     overflow-wrap: break-word;
   }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
   .text-white {
     color: var(--color-white);
   }
@@ -338,6 +347,12 @@
   @media (width >= 48rem) {
     .md\:mx-10 {
       margin-inline: calc(var(--spacing) * 10);
+    }
+    .md\:ml-2 {
+      margin-left: calc(var(--spacing) * 2);
+    }
+    .md\:inline {
+      display: inline;
     }
     .md\:pt-32 {
       padding-top: calc(var(--spacing) * 32);
