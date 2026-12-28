@@ -1,10 +1,28 @@
-local { raw, map } = require('midnight.markup')
+local { raw, map, Loading, Errored } = require('midnight.markup')
 local Layout = require('src/layout')
 local Comment = require('src/components/comment')
 local Async = require('src/components/async')
 
-local Post = ({ id }) -> {
-  local item = assert(rest.request('hn::item', { id = id })):json()
+-- the title and the post both need it, but it's only requested once (also if it fails)
+local item, err
+local get_item = () -> {
+  if item == nil && err == nil {
+    local res
+    res, err = rest.request('hn::item', { id = rest.req:path_value('id') })
+    item = res && res:json()
+  }
+  return assert(item, err)
+}
+
+-- for link previews: they wait for the real title, browsers don't
+local Title = () -> <meta property="og:title" content={get_item().title} />
+local no_title = <meta property="og:title" content="hacker news" />
+local head = <Errored fallback={no_title}>
+  <Loading fallback={no_title}><Title /></Loading>
+</Errored>
+
+local Post = () -> {
+  local item = get_item()
 
   local item_id = item.url:match('item%?id=(%d+)')
   local href = item_id && "/hn/post/{item_id}" || item.url
@@ -33,8 +51,8 @@ local Post = ({ id }) -> {
   </>
 }
 
-return <Layout title="hacker news">
+return <Layout head={head}>
   <main class="w-[90%]">
-    <Async><Post id={rest.req:path_value('id')} /></Async>
+    <Async><Post /></Async>
   </main>
 </Layout>
