@@ -8,5 +8,6 @@ request "frontpage" {
   expect = 200
 }
 request "item" {
-  url = "${locals.url}/item/${exports.id}"
+  url    = "${locals.url}/item/${exports.id}"
+  expect = 200
 }

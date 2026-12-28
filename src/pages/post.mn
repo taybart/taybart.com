@@ -1,14 +1,15 @@
 local { raw, map } = require('midnight.markup')
 local Layout = require('src/layout')
 local Comment = require('src/components/comment')
+local Async = require('src/components/async')
 
-local item = rest.request('hn::item', { id = rest.req:path_value('id') }):json()
+local Post = ({ id }) -> {
+  local item = assert(rest.request('hn::item', { id = id })):json()
 
-local id = item.url:match('item%?id=(%d+)')
-local href = id && "/hn/post/{id}" || item.url
+  local item_id = item.url:match('item%?id=(%d+)')
+  local href = item_id && "/hn/post/{item_id}" || item.url
 
-return <Layout title={item.title}>
-  <main class="w-[90%]">
+  return <>
     <div class="flex flex-col items-center border-b pt-5">
       <div class="flex flex-row items-center w-full pb-5">
         <a class="pr-5 text-2xl leading-none" href="/hn">&larr;</a>
@@ -29,5 +30,11 @@ return <Layout title={item.title}>
       </div>}
     </div>
     {map(item.comments,(comment) -> <Comment comment={comment} />)}
+  </>
+}
+
+return <Layout title="hacker news">
+  <main class="w-[90%]">
+    <Async><Post id={rest.req:path_value('id')} /></Async>
   </main>
 </Layout>

@@ -1,0 +1,12 @@
+local { Loading, Errored, css } = require('midnight.markup')
+local Spinner = require('src/components/loading')
+
+local s = css({
+  waiting = { position = 'relative', width = '5rem', height = '5rem', margin = '20vh auto' },
+  failed = { margin = '20vh auto', text_align = 'center' },
+})
+
+-- shows a spinner until its children are ready, or a message if they fail
+return ({ children }) -> <Errored fallback={<p class={s.failed}>hacker news isn't responding, try again in a bit</p>}>
+  <Loading fallback={<div class={s.waiting}><Spinner /></div>}>{children}</Loading>
+</Errored>

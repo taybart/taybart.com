@@ -11,9 +11,11 @@ server {
   handler "GET" "/hn" {
     page  = read("src/pages/hn.mn")
     cache = "5m"
+    stale = "24h"
   }
   handler "GET" "/hn/post/{id}" {
     page  = read("src/pages/post.mn")
     cache = "5m"
+    stale = "24h"
   }
 }
