@@ -4,10 +4,14 @@ locals {
 }
 
 request "frontpage" {
-  url    = "${locals.url}/news"
-  expect = 200
+  url     = "${locals.url}/news"
+  expect  = 200
+  cache   = "1m" # (also: visitors at the same time share one request)
+  timeout = "30s"
 }
 request "item" {
-  url    = "${locals.url}/item/${exports.id}"
-  expect = 200
+  url     = "${locals.url}/item/${exports.id}"
+  expect  = 200
+  cache   = "1m"
+  timeout = "30s"
 }
