@@ -11,7 +11,7 @@ local Stories = () -> {
   </ul>
 }
 
-return <Layout title="hacker news">
+return <Layout tab="hacker news" title="hacker news">
   <main class="w-screen">
     <Async><Stories /></Async>
   </main>

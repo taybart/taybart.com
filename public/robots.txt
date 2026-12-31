@@ -1,0 +1,3 @@
+# the hacker news pages link to each other forever
+User-agent: *
+Disallow: /hn

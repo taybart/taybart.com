@@ -12,7 +12,7 @@ return ({ item }) -> <li class="flex flex-row list-none text-white items-center 
           </a>
         </h2>
       <div class="grow" />
-      <a href={"/hn/post/{item.id}"} class="shrink-0 whitespace-nowrap">{item.comments_count} &rarr;</a>
+      <a href={"/hn/post/{item.id}"} rel="nofollow" class="shrink-0 whitespace-nowrap">{item.comments_count} &rarr;</a>
     </div>
   }
 </li>

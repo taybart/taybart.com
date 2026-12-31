@@ -1,7 +1,9 @@
 local Header = require('src/components/header')
 
+-- title: for link previews, tab: the <title> (browser tabs, search results),
+-- false if it's in head
 -- head: more elements for the <head>
-return ({ title, head, children }) -> <html lang="en">
+return ({ title, tab = 'TB', description, head, children }) -> <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -9,10 +11,12 @@ return ({ title, head, children }) -> <html lang="en">
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     {title && <meta property="og:title" content={title} />}
+    {description && <meta name="description" content={description} />}
+    {description && <meta property="og:description" content={description} />}
     {head}
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="/app.css" />
-    <title>TB</title>
+    {tab && <title>{tab}</title>}
   </head>
   <body>
     <Header />

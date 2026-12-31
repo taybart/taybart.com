@@ -9,7 +9,11 @@ local s = css({
   description = { padding_left = '.75rem' },
   job = { padding_left = '1.25rem' },
 })
-return <Layout>
+return <Layout
+  tab="Taylor Bartlett"
+  title="Taylor Bartlett, director of engineering"
+  description="Resume of Taylor Bartlett, director of engineering at journeyid. Previously lead software engineer at the spiga group and co-founder of mfactor engineering."
+>
   <main class="w-screen h-full flex md:pl-24 md:pt-32 pt-5">
     <ul class={s.resume}>
       <li>

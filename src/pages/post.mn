@@ -14,9 +14,13 @@ local get_item = () -> {
   return assert(item, err)
 }
 
--- for link previews: they wait for the real title, browsers don't
-local Title = () -> <meta property="og:title" content={get_item().title} />
-local no_title = <meta property="og:title" content="hacker news" />
+-- link previews wait for the real title, browsers show "hacker news" until it's ready
+local titles = (title) -> <>
+  <meta property="og:title" content={title} />
+  <title>{title}</title>
+</>
+local Title = () -> titles(get_item().title)
+local no_title = titles('hacker news')
 local head = <Errored fallback={no_title}>
   <Loading fallback={no_title}><Title /></Loading>
 </Errored>
@@ -33,7 +37,7 @@ local Post = () -> {
         <a class="pr-5 text-2xl leading-none" href="/hn">&larr;</a>
         <div>
           <h1 class="text-2xl">
-            <a href={href} target="_blank" class="underline">
+            <a href={href} target="_blank" rel="nofollow" class="underline">
               {item.title}
             </a>
           </h1>
@@ -51,7 +55,7 @@ local Post = () -> {
   </>
 }
 
-return <Layout head={head}>
+return <Layout tab={false} head={head}>
   <main class="w-[90%]">
     <Async><Post /></Async>
   </main>

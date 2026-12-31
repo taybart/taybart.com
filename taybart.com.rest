@@ -1,21 +1,28 @@
 imports = ["./rest/hn.rest"]
 
 server {
-  address   = "localhost:8083"
-  directory = "./public"
+  address     = "localhost:8083"
+  directory   = "./public"
+  max_renders = 32 # (cached pages don't count)
   handler "GET" "/{$}" {
     page  = read("src/app.mn")
     cache = "240h"
+    cache_query = [] # (none are used, so ?x=1 is the same page)
     browser_cache = "1h"
   }
   handler "GET" "/hn" {
     page  = read("src/pages/hn.mn")
     cache = "5m"
+    cache_query = []
     stale = "24h"
   }
   handler "GET" "/hn/post/{id}" {
+    expect {
+      path = { id = is("regex:^[0-9]+$") }
+    }
     page  = read("src/pages/post.mn")
     cache = "5m"
+    cache_query = []
     stale = "24h"
   }
 }
